@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuizTime</title>
+    <style>
+        body {
+            background-color: #dcd6f7;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .quiz {
+            background-color: white;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 0 10px gray;
+        }
+        h1 {
+            color: purple;
+        }
+        h3 {
+            color: #5b21b6;
+        }
+        button {
+            background-color: purple;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #4b0082;
+        }
+    </style>
+</head>
+<body>
+<div class="quiz">
+    <h1>QuizTime</h1>
+    <h3 id="question">Which data structure follows the LIFO principle?</h3>
+    <div id="options">
+        <input type="radio" name="answer" value="Queue"> Queue<br><br>
+        <input type="radio" name="answer" value="Stack"> Stack<br><br>
+        <input type="radio" name="answer" value="Array"> Array<br><br>
+        <input type="radio" name="answer" value="Linked List"> Linked List<br><br>
+    </div>
+    <button onclick="nextQuestion()">Next</button>
+    <h3 id="result"></h3>
+</div>
+<script>
+let questions = [
+    {
+        question: "Which data structure follows the LIFO principle?",
+        options: ["Queue", "Stack", "Array", "Linked List"],
+        answer: "Stack"
+    },
+    {
+        question: "Which language is used to add interactivity to web pages?",
+        options: ["HTML", "CSS", "JavaScript", "SQL"],
+        answer: "JavaScript"
+    },
+    {
+        question: "What is the time complexity of binary search?",
+        options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+        answer: "O(log n)"
+    },
+    {
+        question: "Which protocol is used for secure web communication?",
+        options: ["HTTP", "FTP", "HTTPS", "SMTP"],
+        answer: "HTTPS"
+    },
+    {
+        question: "Which of the following is NOT an operating system?",
+        options: ["Linux", "Windows", "Oracle", "macOS"],
+        answer: "Oracle"
+    },
+    {
+        question: "What does CPU stand for?",
+        options: [
+            "Central Processing Unit",
+            "Computer Personal Unit",
+            "Central Program Utility",
+            "Control Processing User"
+        ],
+        answer: "Central Processing Unit"
+    }
+];
+let current = 0;
+let score = 0;
+function nextQuestion() {
+    let selected = document.querySelector('input[name="answer"]:checked');
+    if (selected == null) {
+        alert("Select an answer");
+        return;
+    }
+    if (selected.value == questions[current].answer) {
+        score++;
+    }
+    current++;
+    if (current < questions.length) {
+        document.getElementById("question").innerHTML = questions[current].question;
+        let options = "";
+        for (let i = 0; i < 4; i++) {
+            options += '<input type="radio" name="answer" value="' +
+            questions[current].options[i] + '"> ' +
+            questions[current].options[i] + '<br><br>';
+        }
+        document.getElementById("options").innerHTML = options;
+    } else {
+        document.getElementById("question").innerHTML = "Quiz Completed!";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("result").innerHTML =
+        "Your Score: " + score + "/" + questions.length;
+        document.querySelector("button").style.display = "none";
+    }
+}
+</script>
+</body>
+</html>
